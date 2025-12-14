@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET & BASIC SETUP */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif; /* Clean, modern font */
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        /* NAVIGATION */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a:hover {
+            color: #007bff; /* Accent color */
+        }
+        
+        /* HERO SECTION (Text + Photo) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4rem 10%;
+            min-height: 80vh;
+            background-color: #fff;
+        }
+        
+        .hero-content {
+            max-width: 50%;
+        }
+        
+        .greeting {
+            color: #007bff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .name {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            color: #111;
+        }
+        
+        .title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        
+        .description {
+            margin-bottom: 2rem;
+            color: #666;
+            max-width: 400px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #111;
+            color: #fff;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+        
+        .hero-image img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px; /* Slight curve for a smart look */
+            box-shadow: 20px 20px 0px #eee; /* Stylish shadow offset */
+        }
+        
+        /* GENERAL SECTIONS */
+        .container {
+            padding: 4rem 10%;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #007bff;
+            padding-left: 1rem;
+        }
+        
+        /* ABOUT SECTION */
+        .about-text {
+            max-width: 700px;
+            font-size: 1.1rem;
+            color: #444;
+        }
+        
+        /* PROJECTS GRID */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+        }
+        
+        .card-image {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .card-info {
+            padding: 1.5rem;
+        }
+        
+        .card-info h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-info a {
+            color: #007bff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 4rem 10%;
+            background-color: #111;
+            color: #fff;
+        }
+        
+        .email-link {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            display: block;
+        }
+        
+        .email-link:hover {
+            text-decoration: underline;
+            color: #ddd;
+        }
+        
+        .socials {
+            margin-bottom: 2rem;
+        }
+        
+        .socials a {
+            margin: 0 10px;
+            color: #888;
+        }
+        
+        .socials a:hover {
+            color: #fff;
+        }
+        
+        .copyright {
+            font-size: 0.8rem;
+            color: #555;
+        }
+        
+        /* RESPONSIVE DESIGN (Mobile) */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero {
+                flex-direction: column-reverse; /* Stack image on top, text below */
+                text-align: center;
+                justify-content: center;
+                padding-top: 2rem;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                margin-top: 2rem;
+            }
+            
+            .hero-image img {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .description {
+                margin: 0 auto 2rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="logo">MD.RIFAT HOSSAIN</div> <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="greeting">Hello, I'm</span>
+            <h1 class="name">MD.RIFAT HOSSAIN</h1> <h2 class="title">SOFTWARE ENGINEER student in DAFFODIL INTERNATIONAL UNIVERSITY</h2> <p class="description">
+                I build accessible, pixel-perfect, and performant web experiences. 
+                I focus on simplicity and clean code.
+            </p> <a href="#contact" class="btn">Get in Touch</a>
+        </div>
+        
+        <div class="hero-image">
+            <img src="rifat.jpg" alt="Profile Photo">
+        </div>
+    </section>
+    
+    <section id="about" class="container">
+        <h3 class="section-title">About Me</h3>
+        <div class="about-text">
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+                I specialize in building clean web applications using HTML, CSS, and JavaScript. 
+            </p> <br>
+            <p>
+                When I'm not coding, you can find me reading books or hiking.
+            </p> </div>
+        </section>
+        
+        <section id="projects" class="container">
+            <h3 class="section-title">Selected Work</h3>
+            <div class="project-grid">
+                
+                <div class="card">
+                    <div class="card-image" style="background-color: #ddd;">Project Image</div> <div class="card-info">
+                        <h4>STUDYzone</h4>
+                        <p>A brief description of what this project does.</p>
+                        <a href="#">View Code &rarr;</a>
+                    </div>
+                </div>
+                
+                
+                
+            </div>
+        </section>
+        
+        <footer id="contact">
+            <p>Interested in working together?</p>
+            <a href="mailto:email@example.com" class="email-link">rifat21-35-111@diu.edu.bd</a> <div class="socials">
+                <a href="https://www.linkedin.com/analytics/search-appearances/">LinkedIn</a> <a href="#">GitHub</a> <a href="#">Twitter</a> </div>
+                <p class="copyright">&copy; 2024 John Doe. All rights reserved.</p>
+            </footer>
+            
+        </body>
+        </html>
